@@ -250,7 +250,7 @@ function LaunchFilm({ children }: { children: ReactNode }) {
   const [playing, setPlaying] = useState(false)
   const [failed, setFailed] = useState(false)
   const reduced = useReducedMotion()
-  const url = media("launch.mp4")
+  const url = media("launch.mp4?v=7")
 
   function togglePlayback() {
     const player = video.current
@@ -270,18 +270,15 @@ function LaunchFilm({ children }: { children: ReactNode }) {
           <motion.button className="film-button play-label" onClick={togglePlayback}
             whileHover={{ scale: 1.035 }} whileTap={{ scale: 0.97 }} transition={spring}>
             {playing ? <Pause size={16} fill="currentColor" /> : <Play size={16} fill="currentColor" />}
-            {playing ? "Pause demo" : started ? "Resume demo" : "Watch demo"} <span>0:43</span>
+            {playing ? "Pause demo" : started ? "Resume demo" : "Watch demo"} <span>1:07</span>
           </motion.button>
         )}
       </div>
       <div className="player player-launch" id="film">
         <video ref={video} src={url} poster={media("launch-preview.webp")} aria-label="TripWire demo"
-          preload="none" playsInline controls={started}
+          autoPlay muted playsInline controls={started}
           onPlay={() => { setStarted(true); setPlaying(true) }} onPause={() => setPlaying(false)}
-          onEnded={event => {
-            setStarted(false)
-            event.currentTarget.load()
-          }}
+          onEnded={() => { setStarted(false); setPlaying(false) }}
           onError={() => setFailed(true)} />
         <AnimatePresence initial={false}>
           {!started && !failed && (
